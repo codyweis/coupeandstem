@@ -342,6 +342,15 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
   mix-blend-mode: overlay;
 }
+.lounge__disclaimer {
+  font-family: var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.64rem;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 12px;
+}
 .lounge__figure figcaption {
   font-family: var(--serif);
   font-style: italic;
