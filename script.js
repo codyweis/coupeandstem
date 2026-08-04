@@ -48,4 +48,68 @@
   /* Current year in footer */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* Contact modal */
+  var modal = document.getElementById("contactModal");
+  var openBtn = document.getElementById("contactOpen");
+  if (modal && openBtn) {
+    var form = document.getElementById("contactForm");
+    var statusEl = document.getElementById("contactStatus");
+    var lastFocused = null;
+
+    var openModal = function () {
+      lastFocused = document.activeElement;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      var first = modal.querySelector("input, textarea");
+      if (first) first.focus();
+    };
+    var closeModal = function () {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocused && lastFocused.focus) lastFocused.focus();
+    };
+
+    openBtn.addEventListener("click", openModal);
+    modal.addEventListener("click", function (e) {
+      if (e.target.hasAttribute("data-close")) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var submitBtn = form.querySelector('button[type="submit"]');
+        statusEl.className = "contact-form__status";
+        statusEl.textContent = "Sending…";
+        if (submitBtn) submitBtn.disabled = true;
+
+        fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form)
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data.success === true || data.success === "true") {
+              statusEl.className = "contact-form__status is-ok";
+              statusEl.textContent = "Thanks — we'll be in touch soon.";
+              form.reset();
+            } else {
+              statusEl.className = "contact-form__status is-error";
+              statusEl.textContent = data.message || "Something went wrong. Please email contact@coupeandstem.com.";
+            }
+          })
+          .catch(function () {
+            statusEl.className = "contact-form__status is-error";
+            statusEl.textContent = "Network error. Please email contact@coupeandstem.com.";
+          })
+          .finally(function () {
+            if (submitBtn) submitBtn.disabled = false;
+          });
+      });
+    }
+  }
 })();

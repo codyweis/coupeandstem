@@ -190,7 +190,7 @@
           </address>
           <p class="visit__note">Easy parking and a warm welcome, tucked into Monument Village. Full address coming soon.</p>
           <div class="visit__actions">
-            <a class="btn btn--solid" href="mailto:contact@coupeandstem.com">Get in Touch</a>
+            <button type="button" class="btn btn--solid" id="contactOpen">Get in Touch</button>
             <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Monument+Village%2C+Grand+Junction%2C+CO+81507" target="_blank" rel="noopener">Find the Lounge</a>
           </div>
         </div>
@@ -223,6 +223,36 @@
       <p>&copy; <span id="year">2026</span> Coupe &amp; Stem. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal" id="contactModal" hidden>
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+      <button type="button" class="modal__close" data-close aria-label="Close">&times;</button>
+      <p class="kicker">Get in Touch</p>
+      <h2 class="display" id="contactTitle">Say hello</h2>
+      <p class="modal__lede">Questions, private events, or just want to say hi? Drop us a line and we'll get back to you.</p>
+      <form id="contactForm" class="contact-form" action="https://formsubmit.co/ajax/contact@coupeandstem.com" method="POST">
+        <label class="contact-form__field">
+          <span>Name</span>
+          <input type="text" name="name" autocomplete="name" required />
+        </label>
+        <label class="contact-form__field">
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+        <label class="contact-form__field">
+          <span>Message</span>
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <input type="hidden" name="_subject" value="New message from coupeandstem.com" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="text" name="_honey" class="contact-form__honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit" class="btn btn--solid contact-form__submit">Send Message</button>
+        <p class="contact-form__status" id="contactStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
