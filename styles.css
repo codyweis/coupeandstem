@@ -243,6 +243,7 @@ ul { list-style: none; padding: 0; }
   border: 1px solid var(--line);
   padding: clamp(26px, 5vw, 44px);
 }
+.modal__dialog:focus { outline: none; }
 .modal__close { position: absolute; top: 10px; right: 14px; background: none; border: none; color: var(--dim); font-size: 1.8rem; line-height: 1; cursor: pointer; padding: 6px; }
 .modal__close:hover { color: var(--fg); }
 .modal__lede { color: var(--dim); margin: 8px 0 26px; font-size: 0.96rem; }

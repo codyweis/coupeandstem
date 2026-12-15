@@ -221,8 +221,10 @@
       lastFocused = document.activeElement;
       modal.hidden = false;
       document.body.style.overflow = "hidden";
-      var first = modal.querySelector("input, textarea");
-      if (first) first.focus();
+      /* Focus the dialog itself, not a field: focusing an input would pop
+         the on-screen keyboard on phones before the form is even seen. */
+      var dialog = modal.querySelector(".modal__dialog");
+      if (dialog) dialog.focus();
     };
     var closeModal = function () {
       modal.hidden = true;
