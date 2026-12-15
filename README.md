@@ -10,12 +10,11 @@ A single-page static site. No build step, no dependencies — just HTML, CSS, an
 
 ```
 index.html      # page markup
-styles.css      # all styling (dark botanical theme)
-script.js       # sticky nav, mobile menu, scroll reveals
+styles.css      # all styling (monochrome dark theme)
+script.js       # nav, mobile quick bar, scroll-driven pour in the intro, contact form
 assets/
   logo.png            # original logo (cream background)
   logo-light.png      # cream logo on transparent bg (for dark sections)
-  interior.png        # lounge interior / hero image
   favicon.svg         # coupe-glass favicon
 ```
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Coupe &amp; Stem · A Cocktail Lounge in the Redlands</title>
   <meta name="description" content="Coupe &amp; Stem is a bright, plant-filled neighborhood cocktail lounge in Monument Village, the Redlands, Grand Junction, Colorado. Happy hour, martinis, wine, and Sunday mimosas." />
-  <meta name="theme-color" content="#171C16" />
+  <meta name="theme-color" content="#0E100E" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/logo.png" />
 
@@ -19,219 +19,219 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261215" />
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#menu">Skip to content</a>
 
-  <!-- NAV -->
   <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a class="nav__brand" href="#top" aria-label="Coupe &amp; Stem home">
-        <span class="nav__wordmark">Coupe &amp; Stem</span>
-      </a>
-      <nav class="nav__links" aria-label="Primary">
-        <a href="#lounge">The Lounge</a>
-        <a href="#drinks">Drinks</a>
-        <a href="#visit">Visit</a>
-      </nav>
-      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <div class="mobile-menu" id="mobileMenu" hidden>
-      <a href="#lounge">The Lounge</a>
-      <a href="#drinks">Drinks</a>
-      <a href="#visit">Visit</a>
-    </div>
+    <a class="nav__brand" href="#top">Coupe &amp; Stem</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#menu" data-spy>Menu</a>
+      <a href="#location" data-spy>Location</a>
+      <a href="#hours" data-spy>Hours</a>
+    </nav>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="hero__bg" aria-hidden="true"></div>
-      <div class="hero__scrim" aria-hidden="true"></div>
-      <div class="hero__content reveal">
-        <p class="eyebrow">Opening soon · Monument Village · Grand Junction, CO</p>
-        <img src="assets/logo-light.png" alt="Coupe &amp; Stem" class="hero__logo" />
-        <p class="hero__tagline">The Redlands' first cocktail lounge.<br />Bright, plant-filled, and made for happy hour.</p>
-        <div class="hero__cta">
-          <a class="btn btn--solid" href="#drinks">View the Drinks</a>
-          <a class="btn btn--ghost" href="#visit">Hours &amp; Location</a>
-        </div>
-      </div>
-      <a href="#lounge" class="hero__scroll" aria-label="Scroll to explore">
-        <span>Explore</span>
-        <span class="hero__scroll-line" aria-hidden="true"></span>
-      </a>
-    </section>
+    <!-- INTRO: the logo, then the three links. On load the vine grows up the
+         stem and the leaf opens; the first scroll pours the drink and drops the olive. The glass and vine
+         are vector tracings of assets/logo-light.png so they can be animated;
+         the leaf and wordmark are the original artwork. -->
+    <section class="intro" id="top">
+      <div class="intro__stage">
+        <h1 class="logo">
+          <span class="sr-only">Coupe &amp; Stem</span>
+          <svg class="logo__svg" viewBox="196 250 862 706" aria-hidden="true">
+            <defs>
+              <clipPath id="clipLeaf"><polygon points="743,426 743,398 730,385 705,340 705,268 935,268 935,506 761,506 761,428" /></clipPath>
+              <clipPath id="clipWord"><rect x="196" y="856" width="862" height="96" /></clipPath>
+              <linearGradient id="gDrink" gradientUnits="userSpaceOnUse" x1="0" y1="440" x2="0" y2="624">
+                <stop offset="0" stop-color="#E6C878" />
+                <stop offset="1" stop-color="#BF9242" />
+              </linearGradient>
+              <linearGradient id="gStreamFade" gradientUnits="userSpaceOnUse" x1="0" y1="262" x2="0" y2="360">
+                <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                <stop offset="1" stop-color="#fff" />
+              </linearGradient>
+              <mask id="streamMask" maskUnits="userSpaceOnUse" x="596" y="0" width="60" height="700">
+                <rect x="596" y="0" width="60" height="700" fill="url(#gStreamFade)" />
+              </mask>
+            </defs>
 
-    <!-- THE LOUNGE -->
-    <section class="section lounge" id="lounge">
-      <div class="wrap lounge__grid">
-        <div class="lounge__text reveal">
-          <p class="kicker">The Lounge</p>
-          <h2 class="display">A little luxury,<br />finally close to home.</h2>
-          <p>Coupe &amp; Stem is the Redlands' first cocktail lounge. It's a bright, plant-filled room made for slow afternoons and easy happy hours.</p>
-          <p>Good drinks, comfortable seats, and plenty of green. No long drive downtown. Just a great little spot to unwind, right around the corner.</p>
-          <ul class="lounge__feats">
-            <li>Soft couches &amp; sunny seating</li>
-            <li>A bright, greenery-filled room</li>
-            <li>A considered cocktail list</li>
-            <li>Made for happy hour</li>
-          </ul>
-        </div>
-        <figure class="lounge__figure reveal">
-          <p class="lounge__disclaimer">This is a projected rendering of the space.</p>
-          <img src="assets/bar.jpg" alt="The long, narrow interior of Coupe &amp; Stem with a bar and stools along one wall, banquette seating and greenery along the other" loading="lazy" />
-          <figcaption>Bright, green, and easy to settle into.</figcaption>
-        </figure>
-      </div>
-    </section>
+            <!-- drink -->
+            <polygon id="drink" fill="url(#gDrink)" opacity="0.92" points="" />
+            <g mask="url(#streamMask)">
+              <line id="stream" x1="626" y1="0" x2="626" y2="446" stroke="#E6C878" stroke-width="7" stroke-linecap="round" opacity="0" />
+            </g>
 
-    <!-- DRINKS -->
-    <section class="section drinks" id="drinks">
-      <div class="wrap">
-        <div class="section__head reveal">
-          <p class="kicker">The Menu</p>
-          <h2 class="display">Drinks worth lounging over</h2>
-          <p class="section__lede">A short list of classics, a house cocktail or two, wine by the glass, and something cold and easy. It changes with the seasons.</p>
-        </div>
+            <!-- olive (rest position; script drops it in) and splash -->
+            <g id="olive" transform="translate(598 509) rotate(-14)">
+              <ellipse rx="17" ry="13" fill="#7F8F45" />
+              <circle cx="13" cy="0" r="4" fill="#9C3A26" />
+            </g>
+            <g fill="#E6C878">
+              <circle class="drop" r="4" opacity="0" />
+              <circle class="drop" r="3" opacity="0" />
+              <circle class="drop" r="4.500" opacity="0" />
+              <circle class="drop" r="3" opacity="0" />
+              <circle class="drop" r="3.500" opacity="0" />
+              <circle class="drop" r="2.500" opacity="0" />
+            </g>
 
-        <div class="menu-grid">
-          <div class="menu-card reveal">
-            <h3>House Cocktails</h3>
-            <ul class="menu-list">
-              <li><span class="menu-list__name">Test Cocktail 1</span><span class="menu-list__desc">Our rotating house cocktail, ask what's pouring</span></li>
-              <li><span class="menu-list__name">Test Cocktail 2</span><span class="menu-list__desc">Gin, elderflower, citrus, a whisper of herbs</span></li>
-              <li><span class="menu-list__name">Test Cocktail 3</span><span class="menu-list__desc">Whiskey, lemon, house syrup, silky foam</span></li>
-              <li><span class="menu-list__name">Test Cocktail 4</span><span class="menu-list__desc">Whiskey, bitters, orange, demerara</span></li>
-            </ul>
-          </div>
+            <!-- glass -->
+            <g fill="none" stroke="#F4EBDA" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M489,424 H761" />
+              <path d="M490,427 Q625,447 760,427" stroke-width="2.500" />
+              <path d="M489,424 C488.9,426.7 488.5,436.0 488.5,440 C488.5,444.0 488.6,445.3 489,448 C489.4,450.7 490.2,453.3 491,456 C491.8,458.7 492.3,461.3 493.5,464 C494.7,466.7 496.2,469.3 498,472 C499.8,474.7 501.8,477.3 504,480 C506.2,482.7 508.7,485.3 511.5,488 C514.3,490.7 517.4,493.3 521,496 C524.6,498.7 528.3,501.3 533,504 C537.7,506.7 542.5,509.3 549,512 C555.5,514.7 565.0,517.3 572,520 C579.0,522.7 586.3,525.3 591,528 C595.7,530.7 597.4,533.3 600,536 C602.6,538.7 604.6,541.3 606.5,544 C608.4,546.7 610.2,549.3 611.5,552 C612.8,554.7 613.6,557.3 614.5,560 C615.4,562.7 616.3,565.3 617,568 C617.7,570.7 618.1,573.3 618.5,576 C618.9,578.7 619.1,580.0 619.5,584 C619.9,588.0 620.5,594.7 621,600 C621.5,605.3 622.1,612.0 622.5,616 C622.9,620.0 622.9,620.0 623.5,624 C624.1,628.0 625.6,637.3 626,640" />
+              <path d="M761,424 C760.9,426.7 760.7,436.0 760.5,440 C760.3,444.0 760.2,445.3 760,448 C759.8,450.7 759.9,453.3 759.5,456 C759.1,458.7 758.6,461.3 757.5,464 C756.4,466.7 754.7,469.3 753,472 C751.3,474.7 749.6,477.3 747.5,480 C745.4,482.7 743.3,485.3 740.5,488 C737.7,490.7 734.2,493.3 730.5,496 C726.8,498.7 723.2,501.3 718.5,504 C713.8,506.7 708.9,509.3 702.5,512 C696.1,514.7 686.8,517.3 680,520 C673.2,522.7 666.3,525.3 662,528 C657.7,530.7 656.5,533.3 654,536 C651.5,538.7 649.3,541.3 647,544 C644.7,546.7 641.7,549.3 640,552 C638.3,554.7 637.8,557.3 637,560 C636.2,562.7 635.7,565.3 635,568 C634.3,570.7 633.5,573.3 633,576 C632.5,578.7 632.3,580.0 632,584 C631.7,588.0 631.3,594.7 631,600 C630.7,605.3 630.3,612.0 630,616 C629.7,620.0 629.7,620.0 629,624 C628.3,628.0 626.5,637.3 626,640" />
+              <path d="M626,636 V772" stroke-width="7" />
+              <path d="M626,770 C625.4,772.3 623.5,780.3 622.5,784 C621.5,787.7 620.9,789.3 620,792 C619.1,794.7 618.5,797.3 617,800 C615.5,802.7 614.2,805.3 611,808 C607.8,810.7 604.0,813.3 598,816 C592.0,818.7 583.7,821.5 575,824 C566.3,826.5 550.8,829.8 546,831" />
+              <path d="M626,770 C626.7,772.3 629.1,780.3 630,784 C630.9,787.7 630.6,789.3 631.5,792 C632.4,794.7 633.8,797.3 635.5,800 C637.2,802.7 638.5,805.3 642,808 C645.5,810.7 649.8,813.3 656.5,816 C663.2,818.7 673.4,821.5 682,824 C690.6,826.5 703.7,829.8 708,831" />
+              <path d="M545,832 H709" stroke-width="7" />
+            </g>
 
-          <div class="menu-card reveal">
-            <h3>Martinis &amp; Classics</h3>
-            <ul class="menu-list">
-              <li><span class="menu-list__name">Test Martini 1</span><span class="menu-list__desc">Gin or vodka, dry, olive or twist</span></li>
-              <li><span class="menu-list__name">Test Martini 2</span><span class="menu-list__desc">Extra olive brine, extra cold</span></li>
-              <li><span class="menu-list__name">Test Martini 3</span><span class="menu-list__desc">Gin, bitter red, sweet vermouth</span></li>
-              <li><span class="menu-list__name">Test Martini 4</span><span class="menu-list__desc">Tequila, lime, orange, salt rim</span></li>
-              <li><span class="menu-list__name">Test Martini 5</span><span class="menu-list__desc">Vodka, whiskey, rum, tequila &amp; gin, mixed to order</span></li>
-            </ul>
-          </div>
+            <!-- vine -->
+            <path id="vine" pathLength="1" d="M585,829 C585.3,826.8 586.5,819.5 587,816 C587.5,812.5 587.3,810.7 588,808 C588.7,805.3 589.8,802.7 591,800 C592.2,797.3 593.0,794.7 595,792 C597.0,789.3 600.0,786.7 603,784 C606.0,781.3 609.2,778.7 613,776 C616.8,773.3 622.2,770.7 626,768 C629.8,765.3 633.7,762.7 636,760 C638.3,757.3 639.2,754.7 640,752 C640.8,749.3 641.5,746.7 641,744 C640.5,741.3 639.2,738.7 637,736 C634.8,733.3 630.8,730.7 628,728 C625.2,725.3 622.7,722.7 620,720 C617.3,717.3 613.5,714.7 612,712 C610.5,709.3 610.7,706.7 611,704 C611.3,701.3 611.8,698.7 614,696 C616.2,693.3 621.3,690.7 624,688 C626.7,685.3 627.7,682.7 630,680 C632.3,677.3 636.3,674.7 638,672 C639.7,669.3 639.7,666.7 640,664 C640.3,661.3 640.7,658.7 640,656 C639.3,653.3 638.0,650.7 636,648 C634.0,645.3 630.3,642.7 628,640 C625.7,637.3 624.5,634.7 622,632 C619.5,629.3 615.5,626.7 613,624 C610.5,621.3 608.7,618.7 607,616 C605.3,613.3 604.0,610.7 603,608 C602.0,605.3 601.2,602.7 601,600 C600.8,597.3 601.5,594.7 602,592 C602.5,589.3 602.8,586.7 604,584 C605.2,581.3 606.8,578.7 609,576 C611.2,573.3 614.0,570.7 617,568 C620.0,565.3 623.5,562.7 627,560 C630.5,557.3 634.8,554.7 638,552 C641.2,549.3 643.2,546.7 646,544 C648.8,541.3 652.2,538.7 655,536 C657.8,533.3 660.8,530.7 663,528 C665.2,525.3 666.2,522.7 668,520 C669.8,517.3 672.0,514.7 673.5,512 C675.0,509.3 675.9,506.7 677,504 C678.1,501.3 679.2,498.7 680,496 C680.8,493.3 681.2,490.7 682,488 C682.8,485.3 683.6,482.7 684.5,480 C685.4,477.3 686.5,474.7 687.5,472 C688.5,469.3 689.4,466.7 690.5,464 C691.6,461.3 692.8,458.7 694,456 C695.2,453.3 696.4,450.7 698,448 C699.6,445.3 701.6,442.7 703.5,440 C705.4,437.3 707.4,434.7 709.5,432 C711.6,429.3 713.8,426.7 716,424 C718.2,421.3 720.0,418.7 722.5,416 C725.0,413.3 728.1,410.7 731,408 C733.9,405.3 737.0,402.5 740,400 C743.0,397.5 747.5,394.2 749,393" fill="none" stroke="#F4EBDA" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round" />
 
-          <div class="menu-card reveal">
-            <h3>Wine by the Glass</h3>
-            <ul class="menu-list">
-              <li><span class="menu-list__name">Test Wine 1</span><span class="menu-list__desc">Brut, dry &amp; celebratory</span></li>
-              <li><span class="menu-list__name">Test Wine 2</span><span class="menu-list__desc">A crisp and a rounder pour</span></li>
-              <li><span class="menu-list__name">Test Wine 3</span><span class="menu-list__desc">Pale, dry, easy</span></li>
-              <li><span class="menu-list__name">Test Wine 4</span><span class="menu-list__desc">Something light, something bold</span></li>
-            </ul>
-          </div>
-
-          <div class="menu-card reveal">
-            <h3>Beer &amp; Seltzer</h3>
-            <ul class="menu-list">
-              <li><span class="menu-list__name">Test Beer 1</span><span class="menu-list__desc">Cold, crisp, uncomplicated</span></li>
-              <li><span class="menu-list__name">Test Beer 2</span><span class="menu-list__desc">Rotating domestic &amp; local</span></li>
-              <li><span class="menu-list__name">Test Beer 3</span><span class="menu-list__desc">A rotating flavor or two</span></li>
-              <li><span class="menu-list__name">Test Beer 4</span><span class="menu-list__desc">Spirit-free options, always</span></li>
-            </ul>
-          </div>
-
-          <div class="menu-card reveal">
-            <h3>Snacks</h3>
-            <ul class="menu-list">
-              <li><span class="menu-list__name">To be announced</span><span class="menu-list__desc">A small bites menu is on the way</span></li>
-            </ul>
-          </div>
-        </div>
-        <p class="menu-note reveal">This is a placeholder menu. The full menu is still being finalized (TBD). Please drink responsibly; must be 21+ with valid ID.</p>
+            <!-- leaf and wordmark: original artwork -->
+            <g clip-path="url(#clipLeaf)"><g id="leaf"><image href="assets/logo-light.png" width="1254" height="1254" /></g></g>
+            <image href="assets/logo-light.png" width="1254" height="1254" clip-path="url(#clipWord)" />
+          </svg>
+        </h1>
+        <p class="label">Opening soon</p>
+        <p class="intro__desc">Cocktail lounge in Monument Village,<br />the Redlands, Grand Junction.</p>
+        <nav class="links" aria-label="Quick links">
+          <a href="#menu">Menu</a>
+          <a href="#location">Location</a>
+          <a href="#hours">Hours</a>
+        </nav>
+        <p class="intro__hint" id="introHint" aria-hidden="true">Scroll</p>
       </div>
     </section>
 
-    <!-- SUNDAYS -->
-    <section class="section sundays" id="sundays">
-      <div class="wrap sundays__inner reveal">
-        <p class="kicker kicker--dark">Sundays</p>
-        <h2 class="display">Sunday Mimosas</h2>
-        <p class="sundays__lede">Join us Sundays for mimosas, <strong>10&nbsp;AM to 2&nbsp;PM</strong>.</p>
+    <!-- MENU -->
+    <section class="sec" id="menu">
+      <div class="wrap sec__grid">
+        <h2 class="sec__title">Menu</h2>
+        <div class="sec__body">
+          <div class="menu">
+            <div class="menu__group">
+              <h3 class="label">House Cocktails</h3>
+              <ul>
+                <li><span class="menu__name">Test Cocktail 1</span><span class="menu__desc">Our rotating house cocktail, ask what's pouring</span></li>
+                <li><span class="menu__name">Test Cocktail 2</span><span class="menu__desc">Gin, elderflower, citrus, herbs</span></li>
+                <li><span class="menu__name">Test Cocktail 3</span><span class="menu__desc">Whiskey, lemon, house syrup, foam</span></li>
+                <li><span class="menu__name">Test Cocktail 4</span><span class="menu__desc">Whiskey, bitters, orange, demerara</span></li>
+              </ul>
+            </div>
+            <div class="menu__group">
+              <h3 class="label">Martinis &amp; Classics</h3>
+              <ul>
+                <li><span class="menu__name">Test Martini 1</span><span class="menu__desc">Gin or vodka, dry, olive or twist</span></li>
+                <li><span class="menu__name">Test Martini 2</span><span class="menu__desc">Extra olive brine, extra cold</span></li>
+                <li><span class="menu__name">Test Martini 3</span><span class="menu__desc">Gin, bitter red, sweet vermouth</span></li>
+                <li><span class="menu__name">Test Martini 4</span><span class="menu__desc">Tequila, lime, orange, salt rim</span></li>
+                <li><span class="menu__name">Test Martini 5</span><span class="menu__desc">Vodka, whiskey, rum, tequila and gin, mixed to order</span></li>
+              </ul>
+            </div>
+            <div class="menu__group">
+              <h3 class="label">Wine by the Glass</h3>
+              <ul>
+                <li><span class="menu__name">Test Wine 1</span><span class="menu__desc">Brut, dry</span></li>
+                <li><span class="menu__name">Test Wine 2</span><span class="menu__desc">A crisp and a rounder pour</span></li>
+                <li><span class="menu__name">Test Wine 3</span><span class="menu__desc">Pale, dry</span></li>
+                <li><span class="menu__name">Test Wine 4</span><span class="menu__desc">Something light, something bold</span></li>
+              </ul>
+            </div>
+            <div class="menu__group">
+              <h3 class="label">Beer &amp; Seltzer</h3>
+              <ul>
+                <li><span class="menu__name">Test Beer 1</span><span class="menu__desc">Cold, crisp</span></li>
+                <li><span class="menu__name">Test Beer 2</span><span class="menu__desc">Rotating domestic and local</span></li>
+                <li><span class="menu__name">Test Beer 3</span><span class="menu__desc">A rotating flavor or two</span></li>
+                <li><span class="menu__name">Test Beer 4</span><span class="menu__desc">Spirit-free options, always</span></li>
+              </ul>
+            </div>
+            <div class="menu__group">
+              <h3 class="label">Snacks</h3>
+              <ul>
+                <li><span class="menu__name">To be announced</span><span class="menu__desc">A small bites menu is on the way</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="fine">Placeholder menu. The full menu is still being finalized. Must be 21+ with valid ID.</p>
+        </div>
       </div>
     </section>
 
-    <!-- VISIT -->
-    <section class="section visit" id="visit">
-      <div class="wrap visit__grid">
-        <div class="visit__hours reveal">
-          <p class="kicker">Hours</p>
-          <h2 class="display">When we're open</h2>
+    <!-- LOCATION -->
+    <section class="sec" id="location">
+      <div class="wrap sec__grid">
+        <h2 class="sec__title">Location</h2>
+        <div class="sec__body">
+          <address class="address">
+            Monument Village, Suite B3<br />
+            The Redlands, Grand Junction, Colorado
+          </address>
+          <p class="fine">Full street address coming soon. Parking on site.</p>
+          <div class="actions">
+            <a class="btn btn--solid" href="https://www.google.com/maps/search/?api=1&amp;query=Monument+Village%2C+Grand+Junction%2C+CO+81507" target="_blank" rel="noopener">Directions</a>
+            <button type="button" class="btn" id="contactOpen">Contact</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOURS -->
+    <section class="sec" id="hours">
+      <div class="wrap sec__grid">
+        <h2 class="sec__title">Hours</h2>
+        <div class="sec__body">
           <table class="hours">
             <tbody>
-              <tr><th scope="row">Wednesday</th><td>3 PM - 8 PM</td></tr>
-              <tr><th scope="row">Thursday</th><td>3 PM - 8 PM</td></tr>
-              <tr><th scope="row">Friday</th><td>12 PM - 10 PM</td></tr>
-              <tr><th scope="row">Saturday</th><td>12 PM - 10 PM</td></tr>
-              <tr><th scope="row">Sunday</th><td>10 AM - 2 PM</td></tr>
-              <tr class="hours__closed"><th scope="row">Monday</th><td>Closed</td></tr>
-              <tr class="hours__closed"><th scope="row">Tuesday</th><td>Closed</td></tr>
+              <tr><th scope="row">Wednesday</th><td>3 PM – 8 PM</td></tr>
+              <tr><th scope="row">Thursday</th><td>3 PM – 8 PM</td></tr>
+              <tr><th scope="row">Friday</th><td>12 PM – 10 PM</td></tr>
+              <tr><th scope="row">Saturday</th><td>12 PM – 10 PM</td></tr>
+              <tr><th scope="row">Sunday</th><td>10 AM – 2 PM</td></tr>
+              <tr class="is-closed"><th scope="row">Monday</th><td>Closed</td></tr>
+              <tr class="is-closed"><th scope="row">Tuesday</th><td>Closed</td></tr>
             </tbody>
           </table>
-        </div>
-
-        <div class="visit__where reveal">
-          <p class="kicker">Find Us</p>
-          <h2 class="display">Monument Village</h2>
-          <address class="visit__address">
-            Suite B3, Monument Village<br />
-            The Redlands · Grand Junction, Colorado
-          </address>
-          <p class="visit__note">Easy parking and a warm welcome, tucked into Monument Village. Full address coming soon.</p>
-          <div class="visit__actions">
-            <button type="button" class="btn btn--solid" id="contactOpen">Get in Touch</button>
-            <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Monument+Village%2C+Grand+Junction%2C+CO+81507" target="_blank" rel="noopener">Find the Lounge</a>
-          </div>
+          <p class="fine" id="sundays">Mimosas on Sundays, 10 AM to 2 PM.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="wrap footer__inner">
-      <div class="footer__brand">
-        <img src="assets/logo-light.png" alt="Coupe &amp; Stem" class="footer__logo" />
-        <p class="footer__tag">A botanical cocktail lounge in the Redlands.</p>
-      </div>
-      <div class="footer__col">
-        <h4>Visit</h4>
-        <p>Monument Village, Suite B3<br />The Redlands · Grand Junction, CO</p>
-        <p><a href="mailto:contact@coupeandstem.com">contact@coupeandstem.com</a></p>
-      </div>
-      <div class="footer__col">
-        <h4>Hours</h4>
-        <p>Wed-Thu · 3-8<br />Fri-Sat · 12-10<br />Sun · 10-2<br />Mon-Tue · Closed</p>
-      </div>
-      <div class="footer__col">
-        <h4>Follow</h4>
-        <p><a href="#" aria-label="Instagram (coming soon)">Instagram</a><br /><a href="#" aria-label="Facebook (coming soon)">Facebook</a></p>
-      </div>
-    </div>
-    <div class="footer__base wrap">
-      <p>&copy; <span id="year">2026</span> Coupe &amp; Stem. All rights reserved.</p>
+      <p>&copy; <span id="year">2026</span> Coupe &amp; Stem</p>
+      <p>
+        <a href="mailto:contact@coupeandstem.com">contact@coupeandstem.com</a>
+        <a href="#" aria-label="Instagram (coming soon)">Instagram</a>
+        <a href="#" aria-label="Facebook (coming soon)">Facebook</a>
+      </p>
     </div>
   </footer>
+
+  <nav class="quickbar" id="quickbar" aria-label="Quick links">
+    <a href="#menu" data-spy>Menu</a>
+    <a href="#location" data-spy>Location</a>
+    <a href="#hours" data-spy>Hours</a>
+  </nav>
 
   <!-- CONTACT MODAL -->
   <div class="modal" id="contactModal" hidden>
     <div class="modal__overlay" data-close></div>
     <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
       <button type="button" class="modal__close" data-close aria-label="Close">&times;</button>
-      <p class="kicker">Get in Touch</p>
-      <h2 class="display" id="contactTitle">Say hello</h2>
-      <p class="modal__lede">Questions, private events, or just want to say hi? Drop us a line and we'll get back to you.</p>
+      <h2 class="sec__title" id="contactTitle">Contact</h2>
+      <p class="modal__lede">Questions or private events. We'll reply by email.</p>
       <form id="contactForm" class="contact-form" action="https://formsubmit.co/ajax/contact@coupeandstem.com" method="POST">
         <label class="contact-form__field">
           <span>Name</span>
@@ -248,12 +248,12 @@
         <input type="hidden" name="_subject" value="New message from coupeandstem.com" />
         <input type="hidden" name="_template" value="table" />
         <input type="text" name="_honey" class="contact-form__honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <button type="submit" class="btn btn--solid contact-form__submit">Send Message</button>
+        <button type="submit" class="btn btn--solid contact-form__submit">Send</button>
         <p class="contact-form__status" id="contactStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261215"></script>
 </body>
 </html>
