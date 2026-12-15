@@ -27,6 +27,9 @@
      Nothing scrolls past, so the pour only plays for people who scroll. */
   var root = document.documentElement;
   var jumpTimer = null;
+  var startPour = null;            /* set by the intro animation below */
+  var BUTTON_POUR_RATE = 1.7;      /* a button plays the pour this much faster than a scroll does */
+  var POUR_BEFORE_JUMP_MS = 680;   /* at that rate: drink is full and the olive has landed */
   document.addEventListener("click", function (e) {
     var link = e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -44,8 +47,13 @@
 
     clearTimeout(jumpTimer);
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { land(); return; }
-    root.classList.add("is-jumping");
-    jumpTimer = setTimeout(land, 230);
+    var fade = function () {
+      root.classList.add("is-jumping");
+      jumpTimer = setTimeout(land, 230);
+    };
+    /* A button in the intro pours the drink first, then leaves. */
+    if (startPour && intro && intro.contains(link) && startPour(BUTTON_POUR_RATE)) jumpTimer = setTimeout(fade, POUR_BEFORE_JUMP_MS);
+    else fade();
   });
 
   var yearEl = document.getElementById("year");
@@ -104,7 +112,7 @@
   var olive = byId("olive"), drops = intro ? intro.querySelectorAll(".drop") : [];
   var OLIVE_X = 598, OLIVE_REST = 509;
   var DROPS = [[-1.6, 1.3], [-0.9, 2.0], [-0.3, 1.5], [0.4, 2.1], [1.0, 1.6], [1.7, 1.2]];
-  var POUR_MS = 1500, pourStart = null, pourFrame = null;
+  var POUR_MS = 1500, pourStart = null, pourFrame = null, pourRate = 1;
 
   var setPour = function (ms) {
     var fill = ease(seg(ms, 120, 720));
@@ -138,12 +146,21 @@
 
   var pourTick = function (now) {
     if (pourStart === null) pourStart = now;
-    var ms = now - pourStart;
+    var ms = (now - pourStart) * pourRate;
     setPour(Math.min(ms, POUR_MS));
     pourFrame = ms < POUR_MS ? window.requestAnimationFrame(pourTick) : null;
   };
 
   var poured = false;
+  /* returns true if a pour was started (false if the glass is already full) */
+  startPour = function (rate) {
+    if (!live || poured) return false;
+    poured = true;
+    pourRate = rate || 1;
+    pourStart = null;
+    pourFrame = window.requestAnimationFrame(pourTick);
+    return true;
+  };
   var render = function () {
     var r = intro.getBoundingClientRect();
     var vh = window.innerHeight;
@@ -155,9 +172,7 @@
     var scrolled = -r.top;
     if (hint) hint.classList.toggle("is-off", scrolled > 8);
     if (!poured && scrolled > 8) {
-      poured = true;
-      pourStart = null;
-      pourFrame = window.requestAnimationFrame(pourTick);
+      startPour();
     } else if (poured && scrolled <= 0) {
       /* back at the very top: empty the glass so it can pour again */
       poured = false;
