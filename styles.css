@@ -277,3 +277,4 @@ ul { list-style: none; padding: 0; }
 .contact-form__submit[disabled] { opacity: 0.5; cursor: default; }
 .contact-form__status { min-height: 1.2em; font-size: 0.9rem; text-align: center; color: var(--dim); }
 .contact-form__status.is-error { color: #D98A7A; }
+.contact-form__status a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }

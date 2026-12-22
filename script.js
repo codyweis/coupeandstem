@@ -254,6 +254,18 @@
     });
 
     if (form) {
+      var CONTACT_EMAIL = "contact@coupeandstem.com";
+      var SEND_TIMEOUT_MS = 5000;   /* the form service can hang: give up and offer the email address */
+
+      var showSendError = function (text) {
+        var link = document.createElement("a");
+        link.href = "mailto:" + CONTACT_EMAIL;
+        link.textContent = CONTACT_EMAIL;
+        statusEl.className = "contact-form__status is-error";
+        statusEl.textContent = text + " Please email us at ";
+        statusEl.appendChild(link);
+      };
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         var submitBtn = form.querySelector('button[type="submit"]');
@@ -261,8 +273,13 @@
         statusEl.textContent = "Sending…";
         if (submitBtn) submitBtn.disabled = true;
 
+        /* the limit covers the whole reply, not just its first byte */
+        var abort = new AbortController();
+        var timer = setTimeout(function () { abort.abort(); }, SEND_TIMEOUT_MS);
+
         fetch(form.action, {
           method: "POST",
+          signal: abort.signal,
           headers: { Accept: "application/json" },
           body: new FormData(form)
         })
@@ -273,15 +290,14 @@
               statusEl.textContent = "Thanks — we'll be in touch soon.";
               form.reset();
             } else {
-              statusEl.className = "contact-form__status is-error";
-              statusEl.textContent = data.message || "Something went wrong. Please email contact@coupeandstem.com.";
+              showSendError("Something went wrong.");
             }
           })
           .catch(function () {
-            statusEl.className = "contact-form__status is-error";
-            statusEl.textContent = "Network error. Please email contact@coupeandstem.com.";
+            showSendError("We couldn't confirm your message was sent.");
           })
           .finally(function () {
+            clearTimeout(timer);
             if (submitBtn) submitBtn.disabled = false;
           });
       });
