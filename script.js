@@ -257,12 +257,23 @@
       var CONTACT_EMAIL = "contact@coupeandstem.com";
       var SEND_TIMEOUT_MS = 5000;   /* the form service can hang: give up and offer the email address */
 
+      /* an email to us with what they typed already in it */
+      var emailHref = function () {
+        var val = function (name) { return form.elements[name].value.trim(); };
+        var body = [val("message"), "", val("name"), val("email")].join("\n").replace(/\r?\n/g, "\r\n");
+        return "mailto:" + CONTACT_EMAIL +
+          "?subject=" + encodeURIComponent("Message from " + val("name")) +
+          "&body=" + encodeURIComponent(body);
+      };
+
       var showSendError = function (text) {
         var link = document.createElement("a");
-        link.href = "mailto:" + CONTACT_EMAIL;
+        link.href = emailHref();
+        /* refresh on click, in case they edited the form after the error */
+        link.addEventListener("click", function () { link.href = emailHref(); });
         link.textContent = CONTACT_EMAIL;
         statusEl.className = "contact-form__status is-error";
-        statusEl.textContent = text + " Please email us at ";
+        statusEl.textContent = text + " Email it to us instead: ";
         statusEl.appendChild(link);
       };
 
