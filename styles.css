@@ -157,6 +157,15 @@ ul { list-style: none; padding: 0; }
 }
 
 /* Menu */
+.soon {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  line-height: 1.1;
+  margin-bottom: 14px;
+  transition: opacity 1.1s ease, transform 1.1s var(--ease);
+}
+.soon.is-waiting { opacity: 0; transform: translateY(18px); }
+/* .menu rules below are for the full menu, once it is ready to go back in */
 .menu { columns: 2; column-gap: 64px; }
 .menu__group { break-inside: avoid; padding-bottom: 44px; }
 .menu__group .label { margin-bottom: 6px; }

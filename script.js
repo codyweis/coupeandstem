@@ -23,6 +23,19 @@
     });
   }
 
+  /* Menu "Coming soon": fades in the first time it is scrolled to. It is only
+     hidden from here, so without this script the text simply shows. */
+  var soon = document.getElementById("menuSoon");
+  if (soon && "IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    soon.classList.add("is-waiting");
+    var soonSeen = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+      soon.classList.remove("is-waiting");
+      soonSeen.disconnect();
+    }, { rootMargin: "0px 0px -20% 0px" });
+    soonSeen.observe(soon);
+  }
+
   /* In-page links: fade out, jump straight to the section, fade back in.
      Nothing scrolls past, so the pour only plays for people who scroll. */
   var root = document.documentElement;
